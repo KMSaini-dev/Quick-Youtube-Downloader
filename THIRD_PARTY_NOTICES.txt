@@ -1,0 +1,75 @@
+THIRD-PARTY SOFTWARE NOTICES
+============================
+
+Quick Youtube Downloader uses external command-line programs that it
+downloads separately at runtime. These programs are not included in the
+Quick Youtube Downloader .nvda-addon archive. They are separate projects
+and remain subject to their own licences and notices.
+
+1. yt-dlp
+
+Project:
+https://github.com/yt-dlp/yt-dlp
+
+Downloaded file:
+yt-dlp.exe
+
+Download address used by this add-on:
+https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp.exe
+
+Licensing:
+The yt-dlp project itself is licensed under The Unlicense. However,
+yt-dlp's official Windows standalone PyInstaller executables include
+third-party components licensed under GPL version 3 or later; yt-dlp
+states that these combined standalone executables are therefore
+licensed under GPLv3+.
+
+Official licence information:
+https://github.com/yt-dlp/yt-dlp#licensing
+https://github.com/yt-dlp/yt-dlp/blob/master/LICENSE
+https://github.com/yt-dlp/yt-dlp/blob/master/THIRD_PARTY_LICENSES.txt
+
+2. FFmpeg
+
+Project/build source:
+https://github.com/yt-dlp/FFmpeg-Builds
+
+Downloaded file:
+ffmpeg-master-latest-win64-gpl.zip
+
+Download address used by this add-on:
+https://github.com/yt-dlp/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-win64-gpl.zip
+
+Build variant:
+Windows x86-64, static, GPL-enabled build.
+
+Licensing:
+FFmpeg's default licence is LGPL version 2.1 or later. When GPL
+components are enabled in a build, FFmpeg states that the GPL applies
+to the resulting FFmpeg build. The URL used by this add-on explicitly
+selects the GPL build variant, not the LGPL-only variant.
+
+Official licence information:
+https://ffmpeg.org/legal.html
+https://github.com/yt-dlp/FFmpeg-Builds/releases
+
+3. Important version and distribution note
+
+The download URLs above use the upstream "latest" release paths. The
+exact upstream binary version and its complete bundled third-party
+notices can change when the upstream projects publish new releases.
+For that reason, this file records the project and build variant
+selected by the current source code; it does not claim to be a
+version-specific inventory of every component in a future download.
+
+The add-on downloads and invokes these programs as separate executable
+processes. The binaries are not embedded in this add-on package.
+
+4. No ownership claim
+
+yt-dlp, FFmpeg, and their respective third-party components are not
+owned by the Quick Youtube Downloader project. Their respective
+copyright holders retain their rights. This notice is provided to
+identify the external software and point users to its licensing
+information; it does not replace the licences distributed by those
+projects.
