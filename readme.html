@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Quick Youtube Downloader</title></head>
+<body>
+<h1>Quick Youtube Downloader</h1>
+<p><strong>Version 1.9.8</strong></p>
+<p>Search YouTube, and download audio or video from YouTube and other websites, using the keyboard, with spoken progress. Built for blind students. It uses yt-dlp and ffmpeg.</p>
+<h2>First-time setup</h2>
+<p>The first time NVDA starts after you install the add-on, it prepares the download engine (yt-dlp and ffmpeg) by itself. You hear the progress, and a message when it is ready. This needs an internet connection. If there is none, it tries again the next time NVDA starts.</p>
+<p>The add-on keeps yt-dlp up to date by itself. Every few hours it quietly checks for a new version, and if there is one it downloads and installs it in the background, without any message. You do not need to do anything. NVDA+Alt+U is still there if you want to update by hand, and it installs ffmpeg if that is missing.</p>
+<h2>Keyboard shortcuts</h2>
+<ul>
+<li>NVDA+Alt+Y: open the home window.</li>
+<li>NVDA+Alt+A: choose an audio format for the current video, with file sizes. Press Enter to download.</li>
+<li>NVDA+Alt+V: choose a video format for the current video, with file sizes. Press Enter to download.</li>
+<li>NVDA+Alt+L: read and download a YouTube playlist. Open a YouTube playlist page or a video page whose address contains the playlist ID, then press the shortcut. Choose Video or Audio, choose a format, and optionally enter video numbers such as 5-9, 3, 1,4,7 or 5- (video 5 to the end); leave the field empty to download all available playlist videos. Choose a destination folder, then press Download. Files are placed in a subfolder named after the playlist. The playlist dialog is separate from the home window. Unavailable entries are skipped where yt-dlp can continue, and completed videos are added individually to Download History.</li>
+<li>NVDA+Alt+P: hear progress. It also works while the download engine (yt-dlp and ffmpeg) is being downloaded for the first time.</li>
+<li>Insert+Alt+Spacebar: pause or resume the active download. Press once to pause and press the same shortcut again to resume. NVDA must be using Insert as its NVDA key for this gesture.</li>
+<li>NVDA+Alt+X: cancel the download.</li>
+<li>NVDA+Alt+O: open the folder of the latest download.</li>
+<li>NVDA+Alt+U: update the download engine (or install it if it is missing).</li>
+</ul>
+<p>The add-on takes the link from the web page you are on. If it cannot, copy the link first. You can change any shortcut in NVDA menu, Preferences, Input gestures, under "Quick Youtube Downloader".</p>
+<h2>Home window</h2>
+<p>The home window has two pages: Search Videos and Download History. On the Search Videos page, type a video name or topic and press Enter. Move through the results list with the arrow keys. Press Enter on a result to open the normal YouTube watch page in your browser. Press Tab to reach More options. Choose Download to open the search-result download configuration, Copy link to copy the URL, or Open in browser to open the result.</p>
+<p>The search-result download configuration has a Media type combo box (Video or Audio), followed by an available format combo box. Choose a destination folder with the Browse for folder button, then press Download. Search downloads use their own saved destination folder in search_settings.json. Website downloads continue to use settings.json. Changing the folder in one workflow does not change the other.</p>
+<p>Audio format choices include best available MP3 quality (variable bitrate), MP3 at 320, 256, 192 or 128 kbps, and original audio without conversion. Other supported audio formats and exact source streams may also be listed when available. The selected bitrate is an output target; it cannot improve detail that is not present in the source, and the actual result depends on the source and FFmpeg conversion support. Video choices include best available quality and the available resolution options. The same audio and video quality choices are used by the website format pickers (NVDA+Alt+A and NVDA+Alt+V) and the YouTube Search download dialog.</p>
+<p>The Download History page is the second page in the same home window. It is separate from the Search Videos page and replaces the old Download Format Settings page. There is no Download History button on the Search Videos page.</p>
+<h2>Playlist downloads</h2>
+<p>Press NVDA+Alt+L on a YouTube playlist page or on a YouTube video page whose URL contains a list= playlist ID. The add-on reads the playlist title and available video count before opening the playlist dialog. The range field accepts individual numbers and ranges; invalid ranges are rejected before downloading. The add-on uses yt-dlp playlist-item selection and continues past individual item errors where possible. Progress reports the current playlist item and its percentage. Each item with a detected output file is recorded separately in Download History. Pause/resume uses Insert+Alt+Spacebar, cancel uses NVDA+Alt+X, and progress uses NVDA+Alt+P. Some playlist entries may be unavailable or restricted; those cannot be downloaded.</p>
+<p>For website and YouTube Search downloads, if the target filename already exists, the add-on asks how to proceed: skip the existing file, download using a different filename, or overwrite the existing file. Press Escape or Cancel to stop that download. This duplicate-file choice is shared by both download workflows. Playlist downloads retain their playlist-specific existing-file behavior.</p>
+<h2>Download History page</h2>
+<p>The Download History page lists completed, failed, cancelled, and already-downloaded items. Each history row includes the title, media type, status, date, and readable file size. Select an entry to review its title, source, media type, format, date and time, file size, status, and full file path. File size is read from the saved record or calculated from the file when it is still available; otherwise the page says Size unavailable. Available actions include opening the downloaded file, opening its containing folder, copying the file path, removing one history entry, and clearing all history. Clearing history does not delete downloaded files. History is stored locally in the NVDA configuration folder.</p>
+<h2>The YouTube video player</h2>
+<p>Search-result playback opens the standard YouTube watch page (youtube.com/watch) in the default browser without requesting automatic playback. It does not use an embedded player. Press Space or K when you want to start playback.</p>
+<h2>Download folders and interrupted downloads</h2>
+<p>Before starting a download, the add-on checks that the selected folder can be created and written to. If it cannot, the spoken error includes the reason where Windows provides one; check the path, drive connection, free space, and folder permissions, or choose another folder with Browse. Network interruptions may leave a partial download file. The add-on asks yt-dlp to continue partial downloads, retries temporary network and fragment errors, and waits briefly between retries. Run the same download again to let yt-dlp resume; resuming is subject to the website and server supporting it. Press NVDA+Alt+X to cancel a running download. A cancelled or interrupted partial file is not guaranteed to be resumable by every website.</p>
+<h2>Download engine and FFmpeg verification</h2>
+<p>During installation, the add-on checks that the downloaded yt-dlp program runs. It also checks the FFmpeg ZIP archive, extracts ffmpeg.exe, runs its version command, and verifies the installed executable. Before a format that needs FFmpeg starts, the add-on checks that FFmpeg can run. If FFmpeg is missing or damaged, press NVDA+Alt+U to install or repair it. If validation fails, installation reports that it could not complete; check your internet connection and available disk space, then try again.</p>
+<h2>Please note</h2>
+<p>Download only content you own, that is licensed for download (for example Creative Commons), or where you have permission. The terms of YouTube and other websites restrict downloading without permission.</p>
+
+<h2>Licensing and third-party software</h2>
+<p>Quick Youtube Downloader's original add-on code is distributed under
+the GNU General Public License, version 2 or (at your option) any later
+version. The complete licence text is included in the <code>LICENSE</code>
+file in the add-on package.</p>
+<p>The add-on downloads yt-dlp and FFmpeg separately at runtime. These
+are independent third-party projects and are not included in this
+add-on package. The current download addresses select the official
+Windows standalone yt-dlp executable and the Windows 64-bit static
+GPL-enabled FFmpeg build.</p>
+<p>yt-dlp itself is licensed under The Unlicense, but its PyInstaller
+standalone executable includes GPLv3-or-later third-party components
+and is identified by yt-dlp as GPLv3-or-later. FFmpeg's default licence
+is LGPL 2.1 or later; the GPL-enabled build selected by this add-on is
+subject to GPL terms. Please consult the upstream project notices for
+the exact details of each downloaded release.</p>
+<p>See <code>THIRD_PARTY_NOTICES.txt</code> in the add-on package and the
+official project information:
+<a href="https://github.com/yt-dlp/yt-dlp">yt-dlp</a>,
+<a href="https://github.com/yt-dlp/yt-dlp/blob/master/THIRD_PARTY_LICENSES.txt">yt-dlp third-party licences</a>,
+<a href="https://ffmpeg.org/legal.html">FFmpeg licensing</a>, and
+<a href="https://github.com/yt-dlp/FFmpeg-Builds/releases">FFmpeg builds</a>.</p>
+</body></html>
