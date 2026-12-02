@@ -25,7 +25,7 @@ The add-on provides keyboard-accessible controls for searching YouTube, selectin
 - Select playlist videos by number or range.
 - View download history.
 - Pause, resume, and cancel downloads.
-- Handle duplicate files by skipping, renaming, or overwriting existing files.
+- Handle duplicate files in website and YouTube Search downloads by skipping, renaming, or overwriting existing files. Playlist downloads use their own existing-file handling behaviour.
 - Download and verify the required yt-dlp and FFmpeg components.
 - Use keyboard shortcuts and NVDA announcements to access important functions.
 
@@ -40,7 +40,7 @@ The following are the intended default keyboard shortcuts:
 | NVDA + Alt + V | Choose video format for the current video |
 | NVDA + Alt + L | Open the playlist dialog |
 | NVDA + Alt + P | Announce download progress |
-| Insert + Alt + Spacebar | Pause or resume downloads |
+| NVDA modifier key + Alt + Spacebar | Pause or resume downloads |
 | NVDA + Alt + X | Cancel a download |
 | NVDA + Alt + O | Open the latest download folder |
 | NVDA + Alt + U | Update or install the download engine |
@@ -101,7 +101,7 @@ Please include your NVDA version, add-on version, and a description of the probl
 
 This project is licensed under the GNU General Public License v2 or later.
 
-See the `COPYING` or `LICENSE` file included with the project for the applicable license text.
+See the `LICENSE` file included with the project for the complete licence text.
 
 ## Third-Party Software
 
