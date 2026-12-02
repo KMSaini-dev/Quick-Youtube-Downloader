@@ -1593,7 +1593,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
                 raise OSError("Windows process control returned status 0x%08X" % (status & 0xFFFFFFFF))
             self.downloadPaused = not self.downloadPaused
             if self.downloadPaused:
-                ui.message("Download paused. Press Insert plus Alt plus Spacebar again to resume.")
+                ui.message("Download paused. Press your NVDA modifier key plus Alt plus Spacebar again to resume.")
             else:
                 ui.message("Download resumed.")
         except Exception as e:
