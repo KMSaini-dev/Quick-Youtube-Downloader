@@ -11,7 +11,7 @@ The add-on provides keyboard-accessible controls for searching YouTube, selectin
 |---|---|
 | Project Name | Quick Youtube Downloader |
 | Developer | KMSaini-dev |
-| Version | 1.9.8 |
+| Version | 1.9.9 |
 | Minimum NVDA Version | 2023.1 |
 | Last Tested NVDA Version | 2026.3.1 |
 | License | GNU General Public License v2 or later |
@@ -40,7 +40,7 @@ The following are the intended default keyboard shortcuts:
 | NVDA + Alt + V | Choose video format for the current video |
 | NVDA + Alt + L | Open the playlist dialog |
 | NVDA + Alt + P | Announce download progress |
-| NVDA modifier key + Alt + Spacebar | Pause or resume downloads |
+| NVDA + Alt + Spacebar | Pause or resume downloads |
 | NVDA + Alt + X | Cancel a download |
 | NVDA + Alt + O | Open the latest download folder |
 | NVDA + Alt + U | Update or install the download engine |
