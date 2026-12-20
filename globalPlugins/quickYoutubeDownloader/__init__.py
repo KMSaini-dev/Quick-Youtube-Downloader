@@ -29,6 +29,7 @@ import subprocess
 import zipfile
 import urllib.request
 import urllib.error
+import ssl
 import webbrowser
 
 import wx
@@ -45,6 +46,23 @@ from logHandler import log
 from gui import guiHelper
 
 addonHandler.initTranslation()
+def _create_ssl_context():
+    """Create a secure SSL context using Windows trusted certificates."""
+    context = ssl.create_default_context()
+    certificates = []
+
+    for store in ("ROOT", "CA"):
+        try:
+            for cert, encoding, trust in ssl.enum_certificates(store):
+                if encoding == "x509_asn":
+                    certificates.append(ssl.DER_cert_to_PEM_cert(cert))
+        except OSError:
+            continue
+
+    if certificates:
+        context.load_verify_locations(cadata="".join(certificates))
+
+    return context
 
 ADDON_NAME = "Quick Youtube Downloader"
 CONFIG = globalVars.appArgs.configPath
@@ -1649,26 +1667,99 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
                          daemon=True).start()
 
     # ---- install
+    def _fetchWithCurl(self, url, dest, label, quiet=False):
+        """Download with Windows curl/Schannel while keeping TLS verification enabled."""
+        # Windows' built-in curl uses the Windows certificate store (Schannel),
+        # which can succeed when the certificate bundle used by Python cannot.
+        command = [
+            "curl.exe",
+            "--fail",
+            "--location",
+            "--silent",
+            "--show-error",
+            "--output", dest,
+            "--connect-timeout", "30",
+            "--max-time", "900",
+            "--user-agent", "NVDA-quickYoutubeDownloader",
+            "--", url,
+        ]
+        try:
+            result = subprocess.run(
+                command,
+                capture_output=True,
+                creationflags=NO_WINDOW,
+                timeout=930,
+                check=False,
+            )
+        except FileNotFoundError as e:
+            raise RuntimeError(
+                "Python certificate verification failed, and Windows curl.exe was not found."
+            ) from e
+        except subprocess.TimeoutExpired as e:
+            try:
+                if os.path.exists(dest):
+                    os.remove(dest)
+            except OSError:
+                pass
+            raise RuntimeError("The curl download timed out.") from e
+
+        if result.returncode != 0:
+            try:
+                if os.path.exists(dest):
+                    os.remove(dest)
+            except OSError:
+                pass
+            detail = (result.stderr or b"").decode("utf-8", "replace").strip()
+            raise RuntimeError(
+                "Windows curl could not download %s (exit code %s): %s" %
+                (label, result.returncode, detail or "no additional error information")
+            )
+
+        if not os.path.isfile(dest) or os.path.getsize(dest) == 0:
+            raise RuntimeError("Windows curl returned success but the %s file is empty." % label)
+        self.enginePercent = 100
+        if not quiet:
+            say("%s: download complete" % label)
+
     def _fetch(self, url, dest, label, quiet=False):
         req = urllib.request.Request(url, headers={"User-Agent": "NVDA-quickYoutubeDownloader"})
         self.engineLabel = label
         self.enginePercent = None
         self.engineExtract = False
-        with urllib.request.urlopen(req, timeout=60) as r, open(dest, "wb") as f:
-            total = int(r.headers.get("Content-Length") or 0)
-            got, nextMark = 0, 25
-            while True:
-                chunk = r.read(1024 * 256)
-                if not chunk:
-                    break
-                f.write(chunk)
-                got += len(chunk)
-                if total:
-                    self.enginePercent = int(got * 100 / total)
-                if total and got * 100 / total >= nextMark:
-                    if not quiet:
-                        say("%s: %d percent" % (label, nextMark))
-                    nextMark += 25
+        try:
+            with urllib.request.urlopen(req, timeout=60, context=_create_ssl_context()) as r, open(dest, "wb") as f:
+                total = int(r.headers.get("Content-Length") or 0)
+                got, nextMark = 0, 25
+                while True:
+                    chunk = r.read(1024 * 256)
+                    if not chunk:
+                        break
+                    f.write(chunk)
+                    got += len(chunk)
+                    if total:
+                        self.enginePercent = int(got * 100 / total)
+                    if total and got * 100 / total >= nextMark:
+                        if not quiet:
+                            say("%s: %d percent" % (label, nextMark))
+                        nextMark += 25
+        except urllib.error.URLError as e:
+            # Only switch download clients for certificate-verification errors.
+            # Other network failures should be reported rather than hidden.
+            reason = getattr(e, "reason", None)
+            if not isinstance(reason, ssl.SSLCertVerificationError):
+                raise
+            try:
+                if os.path.exists(dest):
+                    os.remove(dest)
+            except OSError:
+                pass
+            if not quiet:
+                say("Python certificate verification failed. Trying Windows secure download.")
+            log.warning(
+                "quickYoutubeDownloader: Python TLS verification failed for %s; "
+                "retrying with Windows curl and certificate validation enabled.", label
+            )
+            self._fetchWithCurl(url, dest, label, quiet=quiet)
 
     def _engineVersion(self):
         try:
